@@ -1,22 +1,24 @@
-import {BrowserRouter as Router, Routes, Route} from 'react-router-dom'
+import {Switch, Route} from 'react-router-dom'
 import Navbar from './components/Navbar'
-import Popular from './pages/Popular'
-import TopRated from './pages/TopRated'
-import Upcoming from './pages/Upcoming'
-import MovieDetails from './pages/MovieDetails'
-import SearchResults from './pages/SearchResults'
+import PopularMovies from './pages/PopularMovies'
+import TopRatedMovies from './pages/TopRatedMovies'
+import UpcomingMovies from './pages/UpcomingMovies'
+import SearchPage from './pages/SearchPage'
 
-export default function App() {
+function App() {
   return (
-    <Router>
+    <>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Popular />} />
-        <Route path="/top-rated" element={<TopRated />} />
-        <Route path="/upcoming" element={<Upcoming />} />
-        <Route path="/movie/:id" element={<MovieDetails />} />
-        <Route path="/search" element={<SearchResults />} />
-      </Routes>
-    </Router>
+      <Switch>
+        <Route exact path="/" component={PopularMovies} />
+        <Route path="/top-rated" component={TopRatedMovies} />
+        <Route path="/upcoming" component={UpcomingMovies} />
+
+        {/* ✅ FIXED */}
+        <Route path="/search" component={SearchPage} />
+      </Switch>
+    </>
   )
 }
+
+export default App
